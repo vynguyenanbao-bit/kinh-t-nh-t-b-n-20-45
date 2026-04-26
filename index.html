@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Trắc nghiệm Nhật Bản 1-19</title>
+<style>
+body{
+font-family:Arial;
+max-width:900px;
+margin:30px auto;
+padding:20px;
+background:#f5f7fb;
+}
+.box{
+background:#fff;
+padding:30px;
+border-radius:18px;
+box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+#question{
+font-size:24px;
+margin:20px 0;
+}
+.option{
+display:block;
+padding:14px;
+border:1px solid #ccc;
+margin:10px 0;
+border-radius:12px;
+cursor:pointer;
+}
+.option:hover{
+background:#eef3ff;
+}
+button{
+padding:12px 20px;
+margin:10px 5px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+#next{background:#4d88ff;color:white;}
+#prev{background:#ddd;}
+#submit{background:#1aa75d;color:white;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h1>TRẮC NGHIỆM NHẬT BẢN (1-19)</h1>
+
+<h3 id="progress"></h3>
+
+<div id="question"></div>
+
+<div id="answers"></div>
+
+<button id="prev" onclick="prevQuestion()">Câu trước</button>
+<button id="next" onclick="nextQuestion()">Câu tiếp</button>
+<button id="submit" onclick="submitQuiz()">Nộp bài</button>
+
+</div>
+
+<script>
+
+const quiz=[
+
+{
+    q: `Câu 20: Kinh tế Nhật Bản phát triển nhanh chóng trong những năm sau Chiến tranh thế giới thứ hai không phải nhờ vào việc`,
+    options: [
+        "A. hiện đại hóa công nghiệp.",
+        "B. tăng các nguồn vốn đầu tư.",
+        "C. áp dụng các kĩ thuật mới.",
+        "D. nhập nhiều nhiên liệu."
+    ],
+    answer: 3
+},
+{
+    q: `Câu 21: Có bao nhiêu phát biểu sau đây đúng về nguyên nhân làm cho nền kinh tế Nhật Bản từ năm 1955 đến năm 1973 có sự phát triển nhanh chóng?
+    1) Chú trọng đầu tư hiện đại hóa công nghiệp, tăng vốn, gắn liền với áp dụng kĩ thuật mới.
+    2) Tập trung cao độ vào phát triển các ngành then chốt có trọng điểm theo từng giai đoạn.
+    3) Duy trì cơ cấu hai tầng, vừa phát triển các xí nghiệp lớn, vừa duy trì những tổ chức sản xuất nhỏ, thủ công.
+    4) Ưu tiên phát triển các ngành công nghiệp nặng, phát triển nhanh các ngành ít cần đến khoáng sản.`,
+    options: ["A. 1", "B. 2", "C. 3", "D. 4"],
+    answer: 3
+},
+{
+    q: `Câu 22: Nguyên nhân nào sau đây là chủ yếu nhất làm cho sản lượng đánh bắt hải sản của Nhật Bản có xu hướng giảm?`,
+    options: [
+        "A. Nguồn lợi hải sản ngày càng bị giảm sút.",
+        "B. Môi trường biển ngày càng bị ô nhiễm.",
+        "C. Lực lượng đánh bắt ngày càng ít hơn.",
+        "D. Phương tiện đánh bắt không đổi mới."
+    ],
+    answer: 0
+},
+{
+    q: `Câu 23: Từ năm 2001 đến nay, nền kinh tế Nhật có bước tăng trưởng nhờ vào việc`,
+    options: [
+        "A. thu hút nguồn đầu tư nước ngoài, phát triển mạnh văn hóa khởi nghiệp.",
+        "B. tập trung xây dựng các ngành công nghiệp đòi hỏi trình độ kĩ thuật cao.",
+        "C. xúc tiến các chương trình cải cách lớn về tài chính, cơ cấu chính phủ...",
+        "D. đẩy mạnh đầu tư nước ngoài, hiện đại hóa các xí nghiệp nhỏ, trung bình."
+    ],
+    answer: 2
+},
+{
+    q: `Câu 24: Phát biểu nào sau đây không đúng với công nghiệp Nhật Bản?`,
+    options: [
+        "A. Giá trị sản lượng công nghiệp đứng thứ hai thế giới.",
+        "B. Có vị trí cao trên thế giới về sản xuất thiết bị điện tử.",
+        "C. Có sự phân bố rộng khắp và đồng đều ở trên lãnh thổ.",
+        "D. Sản xuất mạnh tàu biển, người máy, ô tô, dược phẩm."
+    ],
+    answer: 2
+},
+{
+    q: `Câu 25: Do nghèo tài nguyên khoáng sản, nên Nhật Bản chú trọng phát triển các ngành công nghiệp đòi hỏi nhiều`,
+    options: [
+        "A. tri thức khoa học, kĩ thuật.",
+        "B. lao động trình độ phổ thông.",
+        "C. nguyên, nhiên liệu nhập khẩu.",
+        "D. đầu tư vốn của các nước khác."
+    ],
+    answer: 0
+},
+{
+    q: `Câu 26: Một số ngành công nghiệp nổi tiếng thế giới của Nhật Bản hiện nay là`,
+    options: [
+        "A. công nghiệp thực phẩm, luyện kim màu và dệt may.",
+        "B. chế tạo, sản xuất điện tử, xây dựng, hàng tiêu dùng.",
+        "C. chế tạo, sản xuất thép, điện tử, hóa dầu, dược phẩm.",
+        "D. sản xuất điện tử, hóa chất, khai khoáng, thực phẩm."
+    ],
+    answer: 1
+},
+{
+    q: `Câu 27: Ngành công nghiệp mũi nhọn hiện nay của Nhật Bản là`,
+    options: ["A. chế tạo.", "B. điện tử.", "C. xây dựng.", "D. dệt."],
+    answer: 1
+},
+{
+    q: `Câu 28: Ngành công nghiệp ra đời vào loại sớm nhất ở Nhật Bản là`,
+    options: ["A. chế tạo.", "B. điện tử.", "C. xây dựng.", "D. dệt."],
+    answer: 3
+},
+{
+    q: `Câu 29: Các trung tâm công nghiệp rất lớn của Nhật Bản tập trung nhiều nhất ở đảo nào sau đây?`,
+    options: ["A. Hôn-su.", "B. Hô-cai-đô.", "C. Xi-cô-cư.", "D. Kiu-xiu."],
+    answer: 0
+},
+{
+    q: `Câu 30: Các trung tâm công nghiệp chính của Nhật Bản phân bố chủ yếu ở ven biển phía Nam đảo Hôn-su do ở đây có`,
+    options: [
+        "A. địa hình tương đối phẳng, rộng và có nhiều vịnh biển sâu, kín.",
+        "B. địa hình tương đối phẳng, rộng và đường bờ biển dài, nhiều đảo.",
+        "C. có nhiều vịnh biển sâu, kín và sông ngòi dày đặc, nhiều nước.",
+        "D. có nhiều vịnh biển sâu, kín và khí hậu cận nhiệt đới, ít thiên tai."
+    ],
+    answer: 0
+},
+{
+    q: `Câu 31: Công nghiệp gỗ, giấy tập trung chủ yếu ở đảo Hô-cai-đô là do chủ yếu ở đây có`,
+    options: [
+        "A. nguồn nguyên liệu phong phú.",
+        "B. vị trí địa lí nhiều thuận lợi.",
+        "C. nguồn lao động rất dồi dào.",
+        "D. cơ sở hạ tầng phát triển mạnh."
+    ],
+    answer: 0
+},
+{
+    q: `Câu 32: Phát biểu nào sau đây không đúng về sự phân bố công nghiệp Nhật Bản?`,
+    options: [
+        "A. Chủ yếu nằm ở phần lãnh thổ phía Nam.",
+        "B. Các trung tâm lớn phân bố ở đảo Hôn-su.",
+        "C. Phần lớn có vị trí phía Thái Bình Dương.",
+        "D. Ven biển Nhật Bản có các trung tâm rất lớn."
+    ],
+    answer: 0
+},
+{
+    q: `Câu 33: Phần lớn các trung tâm công nghiệp của Nhật Bản phân bố ở ven biển phía Thái Bình Dương, chủ yếu là do ở đây có`,
+    options: [
+        "A. địa hình phẳng, các cảng biển lớn.",
+        "B. đất đai màu mỡ, dân cư đông đúc.",
+        "C. nhiều sông ngòi, nguyên liệu dồi dào.",
+        "D. lao động nhiều, vùng biển rộng lớn."
+    ],
+    answer: 0
+},
+{
+    q: `Câu 34: Có bao nhiêu phát biểu sau đây đúng với ngành dịch vụ của Nhật Bản?
+    1) Đứng vào hàng thứ tư của thế giới về thương mại.
+    2) Giao thông vận tải biển có vị trí đặc biệt quan trọng.
+    3) Ngành tài chính, ngân hàng đứng hàng đầu thế giới.
+    4) Hoạt động đầu tư ra nước ngoài ngày càng phát triển.`,
+    options: ["A. 1", "B. 2", "C. 3", "D. 4"],
+    answer: 3
+},
+{
+    q: `Câu 35: Theo bảng số liệu, nhận xét nào sau đây đúng về giá trị xuất, nhập khẩu của Nhật Bản giai đoạn 2000 - 2020?`,
+    options: [
+        "A. Xuất khẩu tăng, nhập khẩu giảm.",
+        "B. Xuất khẩu giảm, nhập khẩu tăng.",
+        "C. Xuất khẩu và nhập khẩu đều tăng.",
+        "D. Cán cân thương mại liên tục tăng."
+    ],
+    answer: 2
+},
+{
+    q: `Câu 36: Các mặt hàng xuất khẩu của Nhật Bản là`,
+    options: [
+        "A. máy móc, thiết bị điện tử, quang học kĩ thuật và thiết bị y tế.",
+        "B. nhiên liệu hóa thạch, thực phẩm, nguyên liệu thô công nghiệp.",
+        "C. phương tiện vận tải, máy móc, hóa chất, nhiên liệu hóa thạch.",
+        "D. sắt thép các loại, hóa chất, nhựa, nhiên liệu hóa thạch, điện tử."
+    ],
+    answer: 0
+},
+{
+    q: `Câu 37: Các mặt hàng nhập khẩu của Nhật Bản là`,
+    options: [
+        "A. máy móc, thiết bị điện tử, quang học kĩ thuật và thiết bị y tế.",
+        "B. nhiên liệu hóa thạch, thực phẩm, nguyên liệu thô công nghiệp.",
+        "C. phương tiện vận tải, máy móc, hóa chất, nhiên liệu hóa thạch.",
+        "D. sắt thép các loại, hóa chất, nhựa, nhiên liệu hóa thạch, điện tử."
+    ],
+    answer: 1
+},
+{
+    q: `Câu 38: Phát biểu nào sau đây không đúng với ngành dịch vụ của Nhật Bản?`,
+    options: [
+        "A. Chi chiếm tỉ trọng khá cao trong cơ cấu GDP.",
+        "B. Thương mại và tài chính có vai trò to lớn.",
+        "C. Thương mại đứng vào hàng thứ tư thế giới.",
+        "D. Bạn hàng duy nhất là các nước phát triển."
+    ],
+    answer: 3
+},
+{
+    q: `Câu 39: Do hoạt động ngoại thương phát triển mạnh, nên Nhật Bản cần phải phát triển mạnh giao thông vận tải đường`,
+    options: ["A. biển.", "B. ô tô.", "C. hàng không.", "D. sắt."],
+    answer: 0
+},
+{
+    q: `Câu 40: Có bao nhiêu phát biểu sau đây đúng với nông nghiệp của Nhật Bản?
+    1) Lúa gạo là cây lương thực chính.
+    2) Sản lượng tơ tằm đứng đầu thế giới.
+    3) Ngành chăn nuôi tương đối phát triển.
+    4) Nông nghiệp theo hướng thâm canh.`,
+    options: ["A. 1", "B. 2", "C. 3", "D. 4"],
+    answer: 2
+},
+{
+    q: `Câu 41: Nông nghiệp Nhật Bản không tập trung phát triển theo hướng`,
+    options: [
+        "A. đầu tư cao vào sản xuất thâm canh.",
+        "B. ứng dụng nhanh khoa học hiện đại.",
+        "C. chú trọng năng suất và chất lượng.",
+        "D. ưu tiên phát triển sản xuất hộ gia đình."
+    ],
+    answer: 3
+},
+{
+    q: `Câu 42: Nguyên nhân nào sau đây là chủ yếu làm cho giao thông đường biển là ngành không thể thiếu được đối với Nhật Bản?`,
+    options: [
+        "A. Đường bờ biển dài, nhiều vịnh biển sâu.",
+        "B. Đất nước quần đảo, có hàng nghìn đảo.",
+        "C. Người dân có nhu cầu du lịch quốc tế.",
+        "D. Hoạt động thương mại phát triển mạnh."
+    ],
+    answer: 1
+},
+{
+    q: `Câu 43: Nguyên nhân nào sau đây là chủ yếu làm cho giao thông vận tải đường biển của Nhật Bản phát triển ngày càng mạnh mẽ?`,
+    options: [
+        "A. Đường bờ biển dài, nhiều vịnh biển sâu.",
+        "B. Vùng biển rộng ở xung quanh đất nước.",
+        "C. Nhu cầu đi ra nước ngoài của người dân.",
+        "D. Nhu cầu của hoạt động xuất, nhập khẩu."
+    ],
+    answer: 3
+},
+{
+    q: `Câu 44: Phát biểu nào sau đây không đúng với nông nghiệp Nhật Bản?`,
+    options: [
+        "A. Nông nghiệp có vai trò chủ yếu trong nền kinh tế.",
+        "B. Tỉ trọng của nông nghiệp trong GDP chỉ chiếm khoảng 1%.",
+        "C. Diện tích đất nông nghiệp ít, chỉ chiếm chưa đầy 14% lãnh thổ.",
+        "D. Nông nghiệp thâm canh, chú trọng vào năng suất nông sản."
+    ],
+    answer: 0
+},
+{
+    q: `Câu 45: Sản xuất nông nghiệp của Nhật Bản đóng vai trò thứ yếu trong cơ cấu kinh tế chủ yếu là do nguyên nhân nào sau đây?`,
+    options: [
+        "A. Diện tích đất nông nghiệp nhỏ.",
+        "B. Người dân ít sử dụng lương thực.",
+        "C. Ưu tiên lao động cho đánh bắt.",
+        "D. Nhập khẩu lương thực có lợi hơn."
+    ],
+    answer: 0
+}
+
+];
+
+let current=0;
+let userAnswers=new Array(quiz.length).fill(null);
+
+function loadQuestion(){
+document.getElementById("progress").innerText=
+"Câu "+(current+1)+"/"+quiz.length;
+
+document.getElementById("question").innerText=
+quiz[current].q;
+
+let html="";
+
+quiz[current].options.forEach(function(op,i){
+
+let checked=userAnswers[current]===i?"checked":"";
+
+html+=
+"<label class='option'>"+
+"<input type='radio' name='ans' value='"+i+"' "+checked+" onchange='saveAnswer("+i+")'> "+
+op+
+"</label>";
+
+});
+
+document.getElementById("answers").innerHTML=html;
+}
+
+function saveAnswer(i){
+userAnswers[current]=i;
+}
+
+function nextQuestion(){
+if(current<quiz.length-1){
+current++;
+loadQuestion();
+}
+}
+
+function prevQuestion(){
+if(current>0){
+current--;
+loadQuestion();
+}
+}
+
+function submitQuiz(){
+
+let score=0;
+
+for(let i=0;i<quiz.length;i++){
+if(userAnswers[i]===quiz[i].answer){
+score++;
+}
+}
+
+let review="";
+
+for(let i=0;i<quiz.length;i++){
+
+let chose=
+userAnswers[i]==null
+?"Chưa chọn"
+:quiz[i].options[userAnswers[i]];
+
+let right=quiz[i].options[quiz[i].answer];
+
+review +=
+"<p><b>Câu "+(i+1)+"</b><br>"+
+"Bạn chọn: "+chose+"<br>"+
+"Đáp án đúng: "+right+
+"</p><hr>";
+}
+
+document.querySelector(".box").innerHTML=
+"<h1>Hoàn thành</h1>"+
+"<h2>Điểm "+score+"/"+quiz.length+"</h2>"+
+review;
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
